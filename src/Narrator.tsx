@@ -7,9 +7,11 @@ const unavailable =
 
 export function Narrator({
   question,
+  beat,
   round,
 }: {
   question?: string;
+  beat: number;
   round: string;
 }) {
   const [enabled, toggle] = useState(false);
@@ -18,9 +20,10 @@ export function Narrator({
 
   useEffect(() => {
     setError("");
-    if (!supported || !enabled || !question) return;
+    const text = beat ? "Бам!" : question;
+    if (!supported || !enabled || !text) return;
     const synth = window.speechSynthesis;
-    const line = new SpeechSynthesisUtterance(question);
+    const line = new SpeechSynthesisUtterance(text);
     line.lang = "ru-RU";
     let started = false;
     let active = true;
@@ -60,7 +63,7 @@ export function Narrator({
       line.onerror = null;
       if (started) synth.cancel();
     };
-  }, [question, round, enabled, repeat]);
+  }, [question, round, enabled, repeat, beat]);
 
   if (!supported)
     return (

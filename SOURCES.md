@@ -24,3 +24,10 @@
 - [007-b.webp](https://commons.wikimedia.org/wiki/File:Carrinho.JPG) — Andrevruas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [003-a.webp — Homeless with a cell phone](https://commons.wikimedia.org/wiki/File:Homeless_with_a_cell_phone.jpg) — Beyond My Ken, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Уменьшено и преобразовано в WebP.
 - 003-b, 004-b, 005-a и 005-b — изображения, предоставленные автором игры.
+
+## Матка и кальян
+
+- [МамаПчёл](https://www.mamapchel.ru/products.html) — плодная матка карника F1 естественного облёта, тариф до 20 мая 2026 года, 1 200 ₽.
+- [Hookah House](https://www.hookah-house.ru/product-page/kalian-grapefruit) — кальян на грейпфруте, 1 900 ₽.
+- [008-a.webp](https://commons.wikimedia.org/wiki/File:Apis_Mellifera_Carnica_Queen_Bee_in_the_hive.jpg) — Levi Asay, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Уменьшено и преобразовано в WebP.
+- [008-b.webp](https://hookahhouse.ru/company/news/kak_sdelat_kalyan_na_frukte_v_domashnikh_usloviyakh/) — фотография кальяна на грейпфруте из статьи Hookah House, преобразована в WebP.

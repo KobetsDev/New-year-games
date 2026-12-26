@@ -226,3 +226,21 @@
     animation: none;
   }
 }
+
+.rent-note {
+  display: block;
+  color: var(--gold);
+  font-size: 0.8em;
+  margin: 0.25em auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rent-bump {
+    animation: rent-bump 0.38s ease-out;
+  }
+  @keyframes rent-bump {
+    30% {
+      transform: scale(1.12) rotate(-2deg);
+      color: #fff;
+    }
+  }
+}

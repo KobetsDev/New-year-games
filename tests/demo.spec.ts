@@ -71,6 +71,9 @@ test("Три игры, перерыв, поздний вход, повтор и 
       await screen.getByText("Повторить вопрос").click();
       await expect(screen.locator("body")).toHaveAttribute("data-played", "2");
     }
+    const anonymous = (await screen.locator("h1").innerText()).includes(
+      "анонимный",
+    );
     await player.getByRole("button", { name: "Тест", exact: true }).click();
     if (i === 1) {
       await player.reload();
@@ -82,11 +85,18 @@ test("Три игры, перерыв, поздний вход, повтор и 
     await page.getByText("Раскрыть результаты").click();
     await expect(screen.locator("body")).not.toHaveAttribute("data-speech");
     await expect(player.locator(".result").first()).toBeVisible();
+    if (anonymous)
+      await expect(
+        screen.locator(".result small").filter({ hasText: "Тест" }).first(),
+      ).toBeVisible();
     if (i === 1) {
       await page.getByText("Рейтинг на экране").click();
       await expect(screen.getByText("Рейтинг", { exact: true })).toBeVisible();
     }
-    if (i < rounds) await page.getByText("Следующий вопрос").click();
+    if (i < rounds)
+      await page
+        .getByRole("button", { name: "Следующий вопрос", exact: true })
+        .click();
   }
   await page.getByText("Завершить игру").click();
   await expect(player.getByText("Итоговый рейтинг")).toBeVisible();
@@ -137,7 +147,10 @@ test("Три игры, перерыв, поздний вход, повтор и 
         animations: "disabled",
         fullPage: true,
       });
-    if (i < deckSize) await page.getByText("Следующий вопрос").click();
+    if (i < deckSize)
+      await page
+        .getByRole("button", { name: "Следующий вопрос", exact: true })
+        .click();
   }
   expect(seen.size).toBe(deckSize);
   await page.getByText("Завершить игру").click();
@@ -146,23 +159,23 @@ test("Три игры, перерыв, поздний вход, повтор и 
   await expect(outsider.getByPlaceholder("Ваше имя")).toBeVisible();
   const prices = page.locator(".module").filter({ hasText: "Что дороже?" });
   await prices.locator(".settings summary").click();
-  await expect(prices.getByText(/7 сравнений/)).toBeVisible();
+  await expect(prices.getByText(/8 сравнений/)).toBeVisible();
   const skip = prices.getByRole("button", { name: "Пропустить пару" });
   await skip.last().click();
   await expect(skip).toHaveCount(1);
   await skip.click();
   await expect(skip).toHaveCount(0);
-  await expect(prices.getByText(/5 сравнений/)).toBeVisible();
-  await prices.getByLabel("Аренда у Игоря").fill("43210");
+  await expect(prices.getByText(/6 сравнений/)).toBeVisible();
+  await prices.getByLabel("Аренда у Игоря").fill("45000");
   await prices.getByLabel("Срок аренды").fill("за месяц");
   await prices.getByText("Добавить").first().click();
-  await expect(prices.getByText(/6 сравнений/)).toBeVisible();
+  await expect(prices.getByText(/7 сравнений/)).toBeVisible();
   await prices.getByLabel("Привет от Полины").fill("250");
   await prices.getByText("Добавить").click();
-  await expect(prices.getByText(/7 сравнений/)).toBeVisible();
+  await expect(prices.getByText(/8 сравнений/)).toBeVisible();
   await prices.getByText("Запустить игру").click();
-  for (let i = 1; i <= 7; i++) {
-    await expect(screen.getByText("Вопрос " + i + " из 7")).toBeVisible();
+  for (let i = 1; i <= 8; i++) {
+    await expect(screen.getByText("Вопрос " + i + " из 8")).toBeVisible();
     await expect(late.locator(".priceCard")).toHaveCount(2);
     await expect(late.locator(".comparison")).not.toContainText("₽");
     await expect
@@ -192,6 +205,17 @@ test("Три игры, перерыв, поздний вход, повтор и 
     }
     await page.getByText("Раскрыть результаты").click();
     await expect(screen.locator(".priceStats strong")).toHaveCount(2);
+    if (i === 1) {
+      const rent = screen.locator(".priceStats strong").first();
+      for (const amount of [45, 46, 47, 48])
+        await expect(rent).toHaveText(amount + " 000 ₽");
+      await expect(screen.getByText("Индексация арендной платы")).toBeVisible();
+      await expect(screen.locator(".delta strong")).toHaveText("8 000 ₽");
+      await expect(screen.locator("body")).toHaveAttribute(
+        "data-speech",
+        "Бам!",
+      );
+    }
     await expect(late.locator(".priceCard.winner")).toHaveCount(1);
     if (i === 4) {
       await expect(screen.locator(".delta strong")).toHaveText("27 100 ₽");
@@ -206,10 +230,13 @@ test("Три игры, перерыв, поздний вход, повтор и 
         animations: "disabled",
       });
     }
-    if (i < 7) await page.getByText("Следующий вопрос").click();
+    if (i < 8)
+      await page
+        .getByRole("button", { name: "Следующий вопрос", exact: true })
+        .click();
   }
   await page.getByText("Завершить игру").click();
-  await expect(late.locator(".own b")).toHaveText(String(fictionCount + 6));
+  await expect(late.locator(".own b")).toHaveText(String(fictionCount + 7));
   await page.getByText("Перерыв", { exact: true }).click();
   await screen.screenshot({
     path: "test-results/standings.png",

@@ -141,7 +141,7 @@ test("SQLite переживает перезапуски во всех игра�
     });
     expect(saved).not.toHaveProperty("prices");
     const result = await act("reveal", { round: third.round });
-    expect(result.difference).toBe(11000);
+    expect(result.difference).toBe(8000);
     expect(result.board[0].total).toBe(answer.board[0].total + 1);
     dbFile = execFileSync(process.execPath, ["server/backup.ts", dir], {
       env: { ...process.env, DB_FILE: dbFile },
@@ -272,9 +272,9 @@ test("цены остаются на сервере, голос один, ари
   expect(() => change(g, config, "", true, [])).toThrow();
   expect(() => change(g, { ...config, price: 200 }, "", false, [])).toThrow();
   command("start");
-  expect(g.pairs).toHaveLength(7);
-  expect(compare.deck({ rent: null, donation: null })).toHaveLength(5);
-  expect(g.pairs.at(-1)?.options[1].price).toBe(0);
+  expect(g.pairs).toHaveLength(8);
+  expect(compare.deck({ rent: null, donation: null })).toHaveLength(6);
+  expect(g.pairs.at(-2)?.options[1].price).toBe(0);
   for (let i = 0; i < g.pairs.length; i++) {
     const [a, b] = g.pairs[i].options;
     const vote = (session: string, id: string) =>
@@ -288,11 +288,22 @@ test("цены остаются на сервере, голос один, ари
       expect(v.results).toHaveLength(0);
       expect(v.options.map((p) => p.name)).toEqual([a.title, b.title]);
       expect(JSON.stringify(v)).not.toMatch(
-        /"(price|prices|difference|correctAnswer|source|pairs|personal|cards|input)":/,
+        /"(rentBase|price|prices|difference|correctAnswer|source|pairs|personal|cards|input)":/,
       );
     }
     command("reveal");
     const state = view(g, "Ира", false, new Set());
+    if (i === 0)
+      expect(state).toMatchObject({
+        rentBase: 45000,
+        prices: { a: 48000, b: 56000 },
+        difference: 8000,
+      });
+    if (i === 7)
+      expect(state).toMatchObject({
+        prices: { a: 1200, b: 1900 },
+        difference: 700,
+      });
     expect(state.difference).toBe(Math.abs(a.price - b.price));
     expect(state.prices).toEqual({ a: a.price, b: b.price });
     expect(state.results.find((r) => r.win)?.voters).toEqual([

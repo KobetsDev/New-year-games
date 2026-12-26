@@ -153,6 +153,27 @@
           "note": "Покупки нет. Расход составляет 0 рублей."
         }
       ]
+    },
+    {
+      "id": "price-008",
+      "options": [
+        {
+          "id": "a",
+          "title": "Купить пчелиную матку",
+          "detail": "Плодная карника F1 · до 20 мая",
+          "image": "/images/price-compare/008-a.webp",
+          "price": 1200,
+          "source": "https://www.mamapchel.ru/products.html"
+        },
+        {
+          "id": "b",
+          "title": "Забить кальян на фрукте",
+          "detail": "Чаша из грейпфрута",
+          "image": "/images/price-compare/008-b.webp",
+          "price": 1900,
+          "source": "https://www.hookah-house.ru/product-page/kalian-grapefruit"
+        }
+      ]
     }
   ]
 }

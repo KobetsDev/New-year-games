@@ -93,10 +93,12 @@ export function PriceSettings({
 export function PriceCompare({
   state: g,
   player,
+  beat,
   send,
 }: {
   state: State;
   player: boolean;
+  beat: number;
   send: Send;
 }) {
   const [selected, pick] = useState("");
@@ -104,6 +106,7 @@ export function PriceCompare({
   const names = new Map(g.players.map((p) => [p.id, p.name]));
   const winner = g.results.find((r) => r.win);
   const gained = winner?.voters.includes(g.me!);
+  const indexing = !!g.rentBase && beat < 3;
   const revealed = g.phase === "REVEAL";
   return (
     <div className={"comparison " + (revealed ? "revealed" : "")}>
@@ -111,6 +114,7 @@ export function PriceCompare({
       <div className="pair">
         {g.options.map((o, i) => {
           const row = g.results.find((r) => r.id === o.id);
+          const rent = i === 0 && g.rentBase;
           const active = choosing && selected === o.id;
           const amount = row?.voters.length || 0;
           const percent = !g.count
@@ -157,7 +161,21 @@ export function PriceCompare({
               {content}
               {row && g.prices && (
                 <div className="priceStats">
-                  <strong>{rub(g.prices[o.id])}</strong>
+                  <strong
+                    className={rent && beat ? "rent-bump" : ""}
+                    key={rent ? beat : 0}
+                  >
+                    {rub(rent ? rent + beat * 1000 : g.prices[o.id])}
+                  </strong>
+                  {rent && (
+                    <span className="rent-note">
+                      {indexing
+                        ? beat
+                          ? "Бам!"
+                          : "Аренда за месяц"
+                        : "Индексация арендной платы"}
+                    </span>
+                  )}
                   <div>
                     {votes(amount)} · {percent}%
                   </div>
@@ -186,7 +204,7 @@ export function PriceCompare({
       {!revealed && player && g.voted && (
         <p role="status">Голос принят ✓ Ждём результатов</p>
       )}
-      {revealed && g.difference !== undefined && (
+      {revealed && !indexing && g.difference !== undefined && (
         <div className="delta">
           <div>
             Разница в стоимости <strong>{rub(g.difference)}</strong>

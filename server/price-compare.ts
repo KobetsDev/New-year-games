@@ -34,11 +34,12 @@ const config = z
   })
   .parse(JSON.parse(readFileSync("price-compare.json", "utf8")));
 type Item = Omit<z.infer<typeof option>, "price" | "input"> & { price: number };
-export type Pair = { id: string; options: Item[] };
+export type Pair = { id: string; options: Item[]; rentBase?: number };
 const quiz = quizOptions({ a: "A", b: "B" });
-export function costResult({ options: [left, right] }: Pair) {
+export function costResult({ rentBase, options: [left, right] }: Pair) {
   const correctAnswer = left.price > right.price ? left.id : right.id;
   return {
+    ...(rentBase ? { rentBase } : {}),
     correctAnswer,
     difference: Math.abs(left.price - right.price),
     prices: Object.fromEntries([left, right].map((p) => [p.id, p.price])),
@@ -71,7 +72,17 @@ export const compare = {
         throw Error(
           "Цены совпадают. Укажите другую стоимость или отключите пару.",
         );
-      deck.push({ id: q.id, options: items });
+      // Only the agreed rent gets the joke. Preserve custom prices and saved rounds.
+      const indexed =
+        q.id === "price-001" &&
+        items[0].price === 45000 &&
+        items[1].price > 48000;
+      if (indexed) items[0].price += 3000;
+      deck.push({
+        id: q.id,
+        options: items,
+        ...(indexed ? { rentBase: 45000 } : {}),
+      });
     }
     if (!deck.length) throw Error("Нет доступных сравнений");
     return deck;

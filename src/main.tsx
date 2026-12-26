@@ -131,6 +131,14 @@ function App() {
   useEffect(() => {
     fail("");
   }, [g?.round, g?.phase, g?.admin, g?.me]);
+  const [beat, setBeat] = useState(0);
+  const indexed = g?.phase === "REVEAL" && !!g.rentBase;
+  useEffect(() => {
+    setBeat(0);
+    if (!indexed) return;
+    const timers = [1, 2, 3].map((n) => setTimeout(() => setBeat(n), n * 900));
+    return () => timers.forEach(clearTimeout);
+  }, [indexed, g?.round]);
   if (!g) return <p role="status">Подключаемся к игре…</p>;
   const { players, phase, results, count, round, index, total } = g;
   const me = players.find((p) => p.id === g.me),
@@ -419,7 +427,11 @@ function App() {
             )}
           </header>
           {!ended && (tv || host) && (
-            <Narrator question={vote ? g.question : undefined} round={round} />
+            <Narrator
+              beat={indexed ? beat : 0}
+              question={vote ? g.question : undefined}
+              round={round}
+            />
           )}
           {g.demo ? (
             <div className="demo">
@@ -534,6 +546,7 @@ function App() {
                       <PriceCompare
                         key={round}
                         state={g}
+                        beat={beat}
                         player={!host && !tv}
                         send={send}
                       />
