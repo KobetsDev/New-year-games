@@ -1,0 +1,40 @@
+{
+  "name": "winter-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.ts",
+    "test": "vitest run tests/game.test.ts",
+    "e2e": "playwright test",
+    "load": "node tests/load.ts",
+    "verify": "npm run build && npm test && npm run e2e && npm run load",
+    "backup": "node server/backup.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fontsource/montserrat": "^6.0.0",
+    "@fontsource/playfair-display": "^6.0.0",
+    "canvas-confetti": "^1.9.4",
+    "fastify": "^5.12.10",
+    "lucide-react": "^1.96.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "version": "1.0.0"
+}

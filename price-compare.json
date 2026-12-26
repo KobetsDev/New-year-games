@@ -1,0 +1,164 @@
+{
+  "id": "price-compare",
+  "title": "Что дороже?",
+  "questions": [
+    {
+      "id": "price-001",
+      "options": [
+        {
+          "id": "a",
+          "title": "Арендовать квартиру у Игоря",
+          "detail": "Срок указывает ведущий",
+          "image": "/images/price-compare/001-a.webp",
+          "price": null,
+          "input": "rent"
+        },
+        {
+          "id": "b",
+          "title": "Пригласить Деда Мороза и Снегурочку в 23:50",
+          "detail": "Москва · программа под бой курантов, 30 мин",
+          "image": "/images/price-compare/001-b.webp",
+          "price": 56000,
+          "source": "https://dedmorozit.ru/price/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "price-002",
+      "options": [
+        {
+          "id": "a",
+          "title": "Парик лысого человека",
+          "detail": "Карнавальный парик «Лысина»",
+          "image": "/images/price-compare/002-a.webp",
+          "price": 549,
+          "source": "https://www.sima-land.ru/11071326/karnavalnyy-parik-lysina/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Шампунь против выпадения волос",
+          "detail": "Alerana «Интенсивный комплекс» · 250 мл",
+          "image": "/images/price-compare/002-b.webp",
+          "price": 571,
+          "source": "https://polza.ru/catalog/alerana-intensivnyy-kompleks-ot-vypadeniya-i-istocheniya-volos-shampun-250-ml_84534/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "price-003",
+      "options": [
+        {
+          "id": "a",
+          "title": "Накормить бездомного горячим обедом",
+          "detail": "Один обед · фонд «Чистое сердце»",
+          "image": "/images/price-compare/003-a.webp",
+          "price": 150,
+          "source": "https://fondserdce.ru/campaign/blagotvoritelnaya-mobilnaya-stolovaya-vkusnaya-pomoshh/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Привет от Полины на стриме",
+          "detail": "Один донат",
+          "image": "/images/price-compare/003-b.webp",
+          "price": null,
+          "input": "donation"
+        }
+      ]
+    },
+    {
+      "id": "price-004",
+      "options": [
+        {
+          "id": "a",
+          "title": "Инвалидная коляска",
+          "detail": "Ortonica Base 110",
+          "image": "/images/price-compare/004-a.webp",
+          "price": 20900,
+          "source": "https://www.medtehno.ru/catalog/kreslo_katalki/Kreslo-kolyaska-ortonica-base-175/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Электросамокат",
+          "detail": "Samik M4 Pro Plus · сиденье, поворотники и RGB",
+          "image": "/images/price-compare/004-b.webp",
+          "price": 39100,
+          "source": "https://samik.pro/product/samik-m4-pro-plus/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "price-005",
+      "options": [
+        {
+          "id": "a",
+          "title": "Опустить яйца Майло",
+          "detail": "Орхипексия у собаки · тариф для 1–9 кг",
+          "image": "/images/price-compare/005-a.webp",
+          "price": 72200,
+          "source": "https://sotnikov-clinic.ru/departments/otdelenie-reproduktologii-i-neonatologii/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Опустить яйца Богдану",
+          "detail": "Орхипексия · I категория сложности",
+          "image": "/images/price-compare/005-b.webp",
+          "price": 21000,
+          "source": "https://mc-semya.ru/tseny/",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "price-006",
+      "options": [
+        {
+          "id": "a",
+          "title": "Купить туалетный гольф",
+          "detail": "Коврик, клюшка, мячи и лунка",
+          "image": "/images/price-compare/006-a.webp",
+          "price": 790,
+          "source": "https://www.telegraf-spb.ru/product/nabor-dlja-golfa-ofisnogo_yx/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Вызвать сантехника",
+          "detail": "Прочистка унитаза",
+          "image": "/images/price-compare/006-b.webp",
+          "price": 1200,
+          "source": "https://24santechnik.ru/ustraneniye-zasorov.htm",
+          "checkedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "price-007",
+      "options": [
+        {
+          "id": "a",
+          "title": "Купить туалетную бумагу для детей",
+          "detail": "BabyGo · 42 листа",
+          "image": "/images/price-compare/007-a.webp",
+          "price": 139,
+          "source": "https://www.detmir.ru/product/index/id/6070521/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "id": "b",
+          "title": "Не покупать",
+          "detail": "",
+          "image": "/images/price-compare/007-b.webp",
+          "price": 0,
+          "note": "Покупки нет. Расход составляет 0 рублей."
+        }
+      ]
+    }
+  ]
+}

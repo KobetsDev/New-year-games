@@ -1,0 +1,223 @@
+{
+  "id": "bans",
+  "title": "Уже запретили или ещё нет?",
+  "questions": [
+    {
+      "id": "bans-001",
+      "text": "Держать дома пингвинов, фламинго и африканских страусов.",
+      "correctAnswer": "banned",
+      "explanation": "Все три группы есть в перечне животных, которых нельзя заводить дома. Для специальных случаев действуют исключения.",
+      "source": "https://bazanpa.ru/pravitelstvo-rf-rasporiazhenie-n1163-r-ot08052025-h6737723/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-002",
+      "text": "Завести дома электрического угря.",
+      "correctAnswer": "banned",
+      "explanation": "Электрические угри попали в правительственный перечень запрещённых к содержанию животных № 1163-р.",
+      "source": "https://bazanpa.ru/pravitelstvo-rf-rasporiazhenie-n1163-r-ot08052025-h6737723/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-003",
+      "text": "Держать дома американских дикобразов.",
+      "correctAnswer": "banned",
+      "explanation": "В перечне № 1163-р указаны именно американские дикобразы. Вид животного здесь имеет значение.",
+      "source": "https://bazanpa.ru/pravitelstvo-rf-rasporiazhenie-n1163-r-ot08052025-h6737723/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-004",
+      "text": "Гражданину России оформить на себя больше 20 активных SIM-карт.",
+      "correctAnswer": "banned",
+      "explanation": "С 2025 года для гражданина РФ действует лимит в 20 номеров суммарно по всем операторам.",
+      "source": "https://storage.consultant.ru/ondb/attachments/202504/01/Informacia_KCA.pdf#page=1",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-005",
+      "text": "Писать название нового жилого комплекса в рекламе только латиницей.",
+      "correctAnswer": "banned",
+      "explanation": "С 1 марта 2026 года для таких названий нужна кириллица. Объекты, введённые в эксплуатацию раньше, выведены из-под этого требования.",
+      "source": "https://www.garant.ru/products/ipo/prime/doc/412111046/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-006",
+      "text": "Держать больше одной взрослой кошки или собаки на каждые 18 м² квартиры.",
+      "correctAnswer": "proposed",
+      "explanation": "В проекте № 1037638-8 предложили рассчитывать норму по общей площади жилья. Для потомства предусмотрели оговорку.",
+      "source": "https://www.interfax-russia.ru/index.php/realty/news/v-gosdume-predlozhili-ustanovit-normu-zhilploshchadi-dlya-soderzhaniya-zhivotnyh",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-007",
+      "text": "Кормить голубей во дворах на всей территории Ямала.",
+      "correctAnswer": "proposed",
+      "explanation": "На уровне округа предлагали запрет со штрафами. В отдельных городах могут действовать свои правила.",
+      "source": "https://yamal.aif.ru/society/borba-s-letayushchimi-krysami-yamalcev-hotyat-shtrafovat-za-podkormku-golubey",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-008",
+      "text": "Давать детям имена вроде Пельменя или Тумбочки.",
+      "correctAnswer": "proposed",
+      "explanation": "Татьяна Буцкая привела такие примеры при обсуждении списка допустимых имён для детей.",
+      "source": "https://www.pravmir.ru/pelmen-stol-i-tumbochka-gosduma-hochet-zapretit-strannye-imena-dlya-detej/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-009",
+      "text": "Использовать выражение «лежачий полицейский».",
+      "correctAnswer": "proposed",
+      "explanation": "Султан Хамзаев предлагал отказаться от этого названия дорожной неровности.",
+      "source": "https://www.govoritmoskva.ru/news/396007/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-010",
+      "text": "Праздновать Хэллоуин в школах и университетах по всей России.",
+      "correctAnswer": "proposed",
+      "explanation": "Сенатор Наталия Косихина предлагала ограничить празднование именно в учебных заведениях.",
+      "source": "https://ru.themoscowtimes.com/2024/10/31/v-sovete-federatsii-predlozhili-zapretit-hellouin-a146505",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-011",
+      "text": "Продавать игрушки Лабубу в России.",
+      "correctAnswer": "proposed",
+      "explanation": "Сенатор Екатерина Алтабаева призвала остановить продажу подобных игрушек из-за их внешнего вида.",
+      "source": "https://www.rtvi.com/news/v-rossii-prizvali-zapretit-populyarnye-igrushki-labubu/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-012",
+      "text": "Использовать эмодзи беременного мужчины 🫃.",
+      "correctAnswer": "proposed",
+      "explanation": "Депутат Брянской областной думы Михаил Иванов выступил с таким предложением.",
+      "source": "https://news.ru/vlast/v-rossii-prizvali-zapretit-odin-iz-vidov-emodzi",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-013",
+      "text": "Играть в Hamster Kombat в России.",
+      "correctAnswer": "proposed",
+      "explanation": "В 2024 году депутат Анатолий Аксаков предложил запретить игру, в которой нужно нажимать на хомяка.",
+      "source": "https://www.rbc.ru/society/19/07/2024/6699f3b89a7947518f9d17e8",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-014",
+      "text": "Давать домашним животным человеческие имена.",
+      "correctAnswer": "proposed",
+      "explanation": "Депутат Михаил Иванов действительно предложил такой запрет и отдельно упомянул имена святых.",
+      "source": "https://www.osnmedia.ru/obshhestvo/deputat-ivanov-predlozhil-zapretit-davat-zhivotnym-chelovecheskie-imena/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "id": "bans-015",
+      "text": "Давать питомцам фамилии действующих иностранных президентов.",
+      "correctAnswer": "fiction",
+      "explanation": "Отдельный запрет на президентские фамилии придуман для игры.",
+      "source": null
+    },
+    {
+      "id": "bans-016",
+      "text": "Держать попугая без регистрации его словарного запаса.",
+      "correctAnswer": "fiction",
+      "explanation": "Реестр выученных попугаями слов — выдумка авторов игры.",
+      "source": null
+    },
+    {
+      "id": "bans-017",
+      "text": "Использовать слово «американо» в названиях кофе даже на кириллице.",
+      "correctAnswer": "fiction",
+      "explanation": "Специальный запрет на название этого напитка придуман для игры.",
+      "source": null
+    },
+    {
+      "id": "bans-018",
+      "text": "Принимать гостей дома сверх нормы в один гость на каждые 10 м².",
+      "correctAnswer": "fiction",
+      "explanation": "Норму для гостей вечеринки придумали для этой карточки.",
+      "source": null
+    },
+    {
+      "id": "bans-019",
+      "text": "Изображать Деда Мороза в шубе того же оттенка красного, что у Санта-Клауса.",
+      "correctAnswer": "fiction",
+      "explanation": "Запрет на совпадение оттенков двух шуб — выдумка.",
+      "source": null
+    },
+    {
+      "id": "bans-020",
+      "text": "Продавать копилки в форме свиньи.",
+      "correctAnswer": "fiction",
+      "explanation": "Эту инициативу придумали для игры. Свинки остаются в семейном бюджете.",
+      "source": null
+    },
+    {
+      "id": "bans-021",
+      "text": "Продавать пазлы без указания числа иностранных достопримечательностей на картинке.",
+      "correctAnswer": "fiction",
+      "explanation": "Подсчёт заграничных памятников на коробке — игровая выдумка.",
+      "source": null
+    },
+    {
+      "id": "bans-022",
+      "text": "Говорить на работе «босс» вместо «начальник».",
+      "correctAnswer": "fiction",
+      "explanation": "Запрет на это конкретное обращение к руководителю придуман для игры.",
+      "source": null
+    },
+    {
+      "id": "bans-023",
+      "text": "Держать на одном подоконнике многоквартирного дома больше пяти комнатных растений.",
+      "correctAnswer": "fiction",
+      "explanation": "Лимит в пять горшков на подоконник придуман для игры.",
+      "source": null
+    },
+    {
+      "id": "bans-024",
+      "text": "Изображать Россию слишком маленькой на детских глобусах.",
+      "correctAnswer": "fiction",
+      "explanation": "Специальная норма минимального размера России на глобусе — выдумка.",
+      "source": null
+    },
+    {
+      "id": "bans-025",
+      "text": "Выпускать меньше половины ёлочных игрушек в традиционном русском стиле.",
+      "correctAnswer": "fiction",
+      "explanation": "Обязательную долю в 50 процентов придумали для этой карточки.",
+      "source": null
+    },
+    {
+      "id": "bans-026",
+      "text": "Продавать собачьи ошейники с декоративными надписями на английском языке.",
+      "correctAnswer": "fiction",
+      "explanation": "Специальный запрет на декор ошейников придуман для игры.",
+      "source": null
+    },
+    {
+      "id": "bans-027",
+      "text": "Оставлять на детских игрушках надпись «Made in China» без дословного перевода рядом.",
+      "correctAnswer": "fiction",
+      "explanation": "Именно требование дублировать эту фразу рядом придумано для игры. Правила маркировки товаров — отдельный вопрос.",
+      "source": null
+    },
+    {
+      "id": "bans-028",
+      "text": "Изображать государственных служащих в виде животных в компьютерных играх.",
+      "correctAnswer": "fiction",
+      "explanation": "Такое ограничение на образы персонажей придумано для игры.",
+      "source": null
+    }
+  ],
+  "reserve": [
+    {
+      "text": "Покупать лошадь за материнский капитал.",
+      "reason": "Предлагали разрешить покупку. Для зачётного вопроса нужен другой набор ответов.",
+      "source": "https://www.yugopolis.ru/deputat-gosdumy-predlozhil-razreshit-tratit-matkapital-na-pokupku-loshadi-vmesto-avtomobilya/"
+    }
+  ]
+}

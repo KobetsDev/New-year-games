@@ -1,0 +1,228 @@
+.comparison h1 {
+  margin: 12px auto 20px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 24px);
+  margin: 16px auto;
+}
+.priceCard {
+  background: #ffffff0c;
+  color: #fff7e2;
+  border: 1px solid #fff4d040;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  gap: 8px;
+  padding: 8px 8px 15px;
+  border-radius: 18px;
+  box-shadow: none;
+  font-size: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.product {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.product img {
+  display: block;
+  width: 100%;
+  height: clamp(126px, 22vh, 255px);
+  object-fit: contain;
+}
+.product b {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  color: var(--gold);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+.priceCard[aria-pressed="true"],
+.priceCard.winner {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+  background: #ffd87819;
+}
+.priceCard[aria-pressed="true"] b,
+.winner .product b {
+  color: #043927;
+  background: var(--gold);
+}
+.productTitle {
+  font-size: 1.13em;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 3px 4px 0;
+}
+.subtitle {
+  font-size: 0.82em;
+  line-height: 1.3;
+  color: #e3e7d8;
+  font-weight: 500;
+  margin: 0 4px;
+}
+.confirmPrice {
+  margin: 22px auto 8px;
+}
+.priceStats {
+  margin-top: auto;
+  animation: appear 0.55s both;
+  font-size: 0.95em;
+}
+.priceStats strong,
+.delta strong {
+  display: block;
+  font:
+    700 clamp(23px, 3vw, 52px) Montserrat,
+    sans-serif;
+  line-height: 1.24;
+  white-space: nowrap;
+  margin: 5px auto;
+}
+.winner strong,
+.delta strong {
+  color: var(--gold);
+}
+.priceStats small {
+  display: block;
+  color: #ffefce;
+  margin: 5px auto;
+}
+.bar {
+  margin: 8px auto;
+  width: 90%;
+  height: 5px;
+  background: #ffffff25;
+  border-radius: 5px;
+}
+.bar > div {
+  height: 100%;
+  border-radius: 5px;
+  background: #f8ecd5;
+  transform-origin: left;
+  animation: fillBar 0.65s ease-out both;
+}
+.winner .bar > div {
+  background: var(--gold);
+}
+@keyframes fillBar {
+  from {
+    transform: scaleX(0);
+  }
+}
+.delta {
+  animation: appear 0.5s 0.25s both;
+  margin-top: 18px;
+}
+.delta p {
+  margin: 5px 0;
+}
+.tv .comparison h1 {
+  margin: 1vh auto;
+  font-size: 4vh;
+}
+.tv .pair {
+  margin: 1.5vh auto;
+}
+.tv .product img {
+  height: 34vh;
+}
+.tv .revealed img {
+  height: 22vh;
+}
+.tv .priceCard {
+  gap: 0.65vh;
+  padding: 1vh;
+}
+.tv .priceStats small {
+  max-height: 7vh;
+  overflow: auto;
+}
+.tv .delta {
+  margin-top: 1vh;
+}
+.tv .delta strong {
+  display: inline;
+  margin-left: 0.5em;
+  font-size: 1.4em;
+}
+.tv .priceStats strong {
+  font-size: 1.65em;
+  margin: 0;
+}
+.tv .comparison .subtitle {
+  font-size: 0.77em;
+}
+.module .settings form {
+  width: 100%;
+  gap: 8px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff30;
+}
+.settings input {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff7e2;
+}
+.settings button {
+  min-height: 38px;
+  height: auto;
+  font-size: 14px;
+}
+@media (min-width: 850px) {
+  .host .program {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .host .module button {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 540px) {
+  .player:has(.comparison) {
+    padding: 15px 10px;
+    width: 95vw;
+  }
+  .priceCard {
+    font-size: 14px;
+    padding: 5px 5px 12px;
+    border-radius: 13px;
+  }
+  .product img {
+    height: min(38vw, 180px);
+  }
+  .product b {
+    width: 25px;
+    height: 25px;
+    top: 4px;
+    left: 4px;
+    font-size: 13px;
+  }
+  .priceStats strong {
+    font-size: clamp(17px, 5.6vw, 24px);
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar > div,
+  .priceStats,
+  .delta {
+    animation: none;
+  }
+}

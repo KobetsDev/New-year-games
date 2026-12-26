@@ -1,0 +1,21 @@
+services:
+  games:
+    environment:
+      PUBLIC_URL: https://${GAME_DOMAIN:?Set GAME_DOMAIN in .env}
+    ports: !override ["127.0.0.1:${GAME_PORT:-3000}:3000"]
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      games:
+        condition: service_healthy
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      GAME_DOMAIN: ${GAME_DOMAIN:?Set GAME_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+volumes:
+  certificates:
+  proxy_config:
