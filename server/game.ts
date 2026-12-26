@@ -214,7 +214,7 @@ export function change(
   if (!admin) throw Error("Действие недоступно");
   if (lobby && a.type === "configure") {
     const personal = { ...g.personal };
-    if (a.price === null) delete personal[a.key];
+    if (a.price === null) personal[a.key] = null;
     else {
       if (a.key === "rent" && !a.period) throw Error("Укажите срок аренды");
       personal[a.key] = {
@@ -384,8 +384,8 @@ export function view(
     ...(admin && (g.phase === "LOBBY" || g.phase === "INTERMISSION")
       ? {
           settings: {
-            rent: !!personal.rent,
-            donation: !!personal.donation,
+            rent: compare.enabled("rent", personal),
+            donation: compare.enabled("donation", personal),
             count: compare.deck(personal).length,
           },
         }

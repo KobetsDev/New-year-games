@@ -141,7 +141,7 @@ test("SQLite переживает перезапуски во всех игра�
     });
     expect(saved).not.toHaveProperty("prices");
     const result = await act("reveal", { round: third.round });
-    expect(result.difference).toBe(22);
+    expect(result.difference).toBe(11000);
     expect(result.board[0].total).toBe(answer.board[0].total + 1);
     dbFile = execFileSync(process.execPath, ["server/backup.ts", dir], {
       env: { ...process.env, DB_FILE: dbFile },
@@ -272,9 +272,10 @@ test("цены остаются на сервере, голос один, ари
   expect(() => change(g, config, "", true, [])).toThrow();
   expect(() => change(g, { ...config, price: 200 }, "", false, [])).toThrow();
   command("start");
-  expect(g.pairs).toHaveLength(5);
+  expect(g.pairs).toHaveLength(7);
+  expect(compare.deck({ rent: null, donation: null })).toHaveLength(5);
   expect(g.pairs.at(-1)?.options[1].price).toBe(0);
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < g.pairs.length; i++) {
     const [a, b] = g.pairs[i].options;
     const vote = (session: string, id: string) =>
       change(g, { type: "vote", round: g.round, id }, session, false, []);
@@ -298,9 +299,9 @@ test("цены остаются на сервере, голос один, ари
       g.players[a.price > b.price ? 0 : 1].id,
     ]);
     expect(() => command("reveal")).toThrow();
-    if (i < 4) command("next");
+    if (i + 1 < g.pairs.length) command("next");
   }
-  expect(g.players.reduce((sum, p) => sum + p.score, 0)).toBe(5);
+  expect(g.players.reduce((sum, p) => sum + p.score, 0)).toBe(g.pairs.length);
   command("finish");
   command("break");
   command("start");

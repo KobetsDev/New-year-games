@@ -28,7 +28,9 @@ export function PriceSettings({
   return (
     <details className="settings">
       <summary>{settings.count} сравнений · Настроить</summary>
-      <small>Без суммы личная пара пропускается.</small>
+      <small>
+        Цены уже заданы. Здесь можно изменить их или пропустить пару.
+      </small>
       {(["rent", "donation"] as const).map((key) => {
         const title = key === "rent" ? "Аренда у Игоря" : "Привет от Полины";
         return (

@@ -5,7 +5,7 @@ import type { Ballots } from "./majority.ts";
 
 export const privateKey = z.enum(["rent", "donation"]);
 export type Personal = Partial<
-  Record<z.infer<typeof privateKey>, { price: number; period?: string }>
+  Record<z.infer<typeof privateKey>, { price: number; period?: string } | null>
 >;
 const option = z
   .object({
@@ -46,13 +46,19 @@ export function costResult({ options: [left, right] }: Pair) {
 }
 export const compare = {
   title: config.title,
+  enabled(key: z.infer<typeof privateKey>, personal: Personal) {
+    if (personal[key] !== undefined) return personal[key] !== null;
+    return config.questions.some((q) =>
+      q.options.some((o) => o.input === key && o.price !== null),
+    );
+  },
   deck(personal: Personal) {
     const deck: Pair[] = [];
     for (const q of config.questions) {
       const items: Item[] = [];
       for (const { input, price, ...meta } of q.options) {
         const value = input ? personal[input] : undefined;
-        const amount = value?.price ?? price;
+        const amount = value === null ? null : (value?.price ?? price);
         if (amount === null) continue;
         items.push({
           ...meta,

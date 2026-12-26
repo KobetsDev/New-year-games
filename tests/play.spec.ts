@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+const rounds = JSON.parse(readFileSync("questions.json", "utf8")).length;
 import { test, expect, webkit } from "@playwright/test";
 test("13 игроков, ведущий и экран", async ({ browser, page, baseURL }) => {
   await page.setViewportSize({ width: 375, height: 740 });
@@ -80,7 +82,7 @@ test("13 игроков, ведущий и экран", async ({ browser, page, 
     await page.getByText("Рейтинг на экране").click();
     await expect(screen.getByText("Рейтинг", { exact: true })).toBeVisible();
     await page.getByText("Следующий вопрос").click();
-    await expect(screen.getByText("Вопрос 2 из 10")).toBeVisible();
+    await expect(screen.getByText("Вопрос 2 из " + rounds)).toBeVisible();
     for (const i of [0, 1, 2])
       await users[i]
         .getByRole("button", { name: names[0], exact: true })

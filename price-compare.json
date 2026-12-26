@@ -8,9 +8,9 @@
         {
           "id": "a",
           "title": "Арендовать квартиру у Игоря",
-          "detail": "Срок указывает ведущий",
+          "detail": "За месяц",
           "image": "/images/price-compare/001-a.webp",
-          "price": null,
+          "price": 45000,
           "input": "rent"
         },
         {
@@ -64,7 +64,7 @@
           "title": "Привет от Полины на стриме",
           "detail": "Один донат",
           "image": "/images/price-compare/003-b.webp",
-          "price": null,
+          "price": 10000,
           "input": "donation"
         }
       ]
@@ -84,11 +84,9 @@
         {
           "id": "b",
           "title": "Электросамокат",
-          "detail": "Samik M4 Pro Plus · сиденье, поворотники и RGB",
+          "detail": "KUQUAY M4 Pro",
           "image": "/images/price-compare/004-b.webp",
-          "price": 39100,
-          "source": "https://samik.pro/product/samik-m4-pro-plus/",
-          "checkedAt": "2026-12-26"
+          "price": 48000
         }
       ]
     },
@@ -98,11 +96,9 @@
         {
           "id": "a",
           "title": "Опустить яйца Майло",
-          "detail": "Орхипексия у собаки · тариф для 1–9 кг",
+          "detail": "Орхипексия у собаки",
           "image": "/images/price-compare/005-a.webp",
-          "price": 72200,
-          "source": "https://sotnikov-clinic.ru/departments/otdelenie-reproduktologii-i-neonatologii/",
-          "checkedAt": "2026-12-26"
+          "price": 10000
         },
         {
           "id": "b",
@@ -143,12 +139,10 @@
       "options": [
         {
           "id": "a",
-          "title": "Купить туалетную бумагу для детей",
-          "detail": "BabyGo · 42 листа",
+          "title": "Купить туалетную бумагу (самую дешёвую) для детей из детдома",
+          "detail": "",
           "image": "/images/price-compare/007-a.webp",
-          "price": 139,
-          "source": "https://www.detmir.ru/product/index/id/6070521/",
-          "checkedAt": "2026-12-26"
+          "price": 20
         },
         {
           "id": "b",
