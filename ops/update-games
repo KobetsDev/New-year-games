@@ -1,0 +1,56 @@
+#!/bin/bash
+# Installed separately by the operator. Never execute scripts from a new checkout.
+set -euo pipefail
+umask 077
+cd /opt/new-year-games
+exec 9>.deploy.lock
+flock -n 9 || exit 0
+[[ ! -e paused ]] || exit 0
+repo=KobetsDev/New-year-games
+head_sha() {
+  GIT_TERMINAL_PROMPT=0 timeout 20 git ls-remote "https://github.com/$repo.git" refs/heads/main | cut -f1
+}
+sha=$(head_sha)
+[[ $sha =~ ^[0-9a-f]{40}$ ]]
+previous=$(docker compose config --images)
+[[ $previous =~ ^new-year-games:[0-9a-f]{7,40}$ ]]
+image="new-year-games:$sha"
+[[ $previous != "$image" ]] || exit 0
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+base="https://github.com/$repo/releases/download/deploy-$sha"
+code=$(curl -sSL --proto '=https' --max-time 30 -o "$tmp/checksum" -w '%{http_code}' "$base/games.sha256")
+[[ $code != 404 ]] || exit 0
+[[ $code == 200 ]]
+digest=$(cut -d' ' -f1 "$tmp/checksum")
+[[ $digest =~ ^[0-9a-f]{64}$ ]]
+curl -fsSL --proto '=https' --max-time 240 --retry 1 "$base/games.tar.gz" -o "$tmp/games.tar.gz"
+echo "$digest  $tmp/games.tar.gz" | sha256sum -c -
+docker load -i "$tmp/games.tar.gz"
+[[ $(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}') == "$sha" ]]
+[[ $(head_sha) == "$sha" && ! -e paused ]] || exit 0
+docker compose exec -T games node server/backup.ts
+cp compose.yaml compose.previous
+sed -e "s|^    image: new-year-games:.*|    image: $image|" -e '/^      - \.\/repo\/.*\.json:/d' compose.previous > compose.next
+docker compose -f compose.next config -q
+url=$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["services"]["games"]["environment"]["PUBLIC_URL"])')
+check() {
+  curl -fsS --max-time 8 "$url/healthz" |
+    python3 -c 'import json,sys; x=json.load(sys.stdin);sys.exit(0 if x.get("ok") and x.get("revision")==sys.argv[1] else 1)' "$sha"
+}
+mv compose.next compose.yaml
+if docker compose up -d --wait --wait-timeout 60 games && check; then
+  echo "Deployed $sha"
+else
+  echo "Rolling back to $previous" >&2
+  cp compose.previous compose.yaml
+  docker compose up -d --wait --wait-timeout 60 games
+  exit 1
+fi
+# Retain the current and previous game images only. Never prune other projects.
+docker image ls new-year-games --format '{{.Repository}}:{{.Tag}}' |
+while read -r tag; do
+  if [[ $tag =~ ^new-year-games:[0-9a-f]{7,40}$ && $tag != "$image" && $tag != "$previous" ]]; then
+    docker image rm "$tag" || true
+  fi
+done

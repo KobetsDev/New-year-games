@@ -176,7 +176,7 @@ io.on("connection", (s) => {
 });
 app.get("/healthz", async () => {
   read.get(1);
-  return { ok: true };
+  return { ok: true, revision: process.env.GAME_REVISION };
 });
 await app.register(files, { root: resolve("dist") });
 for (const path of ["/admin", "/screen"])

@@ -1,0 +1,12 @@
+[Unit]
+Description=Install verified New Year Games image
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/new-year-games
+ExecStart=/opt/new-year-games/update-games
+TimeoutStartSec=9min
+Nice=10
+PrivateTmp=yes

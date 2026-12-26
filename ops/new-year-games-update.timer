@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new New Year Games release
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

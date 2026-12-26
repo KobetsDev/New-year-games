@@ -50,3 +50,18 @@
     docker compose run --rm --no-deps -T games sh -ec 'test ! -e data/restored.sqlite && cat > data/restored.sqlite' < backups/ИМЯ_КОПИИ.sqlite
 
 Добавьте DB_FILE: /app/data/restored.sqlite в блок environment сервиса games в compose.yaml. Запустите docker compose up -d --wait и проверьте текущий вопрос и счёт. Прежняя база осталась в томе. Для возврата к ней уберите DB_FILE и пересоздайте сервис. Для Node.js аналогично запустите приложение с DB_FILE, указывающим на отдельный рабочий экземпляр копии.
+
+## Автоматический выпуск на действующем сервере
+
+Push в main запускает Deploy New Year Games. Ручной повтор доступен в Actions через Run workflow. Тесты, сборка Linux amd64 и публикация образа выполняются на GitHub. Репозиторий и релизы должны оставаться публичными. Переменная репозитория GAME_URL задаёт адрес для проверки /healthz. Пароль ведущего и SSH-доступ на GitHub не передаются.
+
+На сервере таймер new-year-games-update.timer примерно раз в минуту проверяет HEAD main. Скрипт из /opt/new-year-games/update-games принимает только релиз deploy-<SHA> текущей вершины, сверяет контрольную сумму и метку образа, сохраняет снимок SQLite и обновляет только games. Вопросы теперь входят в образ. Для изменения JSON отправьте коммит в main. Клон repo на сервере не используется для запуска. Служба и скрипт из ops устанавливаются отдельно и не заменяются через push.
+
+При первом подключении нужен действующий Compose с именем проекта new-year-games, локальным образом new-year-games:<SHA>, сервисом games, постоянным томом и PUBLIC_URL. Установите скрипт в /opt/new-year-games и оба юнита из ops в /etc/systemd/system, затем активируйте таймер. На действующем сервере уже используется внешний Nginx. Не запускайте второй прокси.
+
+    cd /opt/new-year-games
+    systemctl status new-year-games-update.timer
+    journalctl -u new-year-games-update.service -n 40
+    docker compose ps
+
+Обновление на несколько секунд прерывает подключение. Перед игрой можно приостановить обновления командой touch /opt/new-year-games/paused. Для возобновления удалите этот файл. При длительной паузе проверка Actions завершится по тайм-ауту. При ошибке запуска или проверки версии скрипт возвращает предыдущий compose.yaml. Вручную для отката остановите таймер, проверьте compose.previous, скопируйте его на место compose.yaml и выполните docker compose up -d --wait games. Чтобы не повторить неудачный выпуск, отправьте исправление или git revert в main перед возобновлением обновлений. Снимки базы не откатываются автоматически.

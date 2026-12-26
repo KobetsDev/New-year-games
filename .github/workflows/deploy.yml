@@ -1,0 +1,83 @@
+name: Deploy New Year Games
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-year-games-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run verify
+      - run: bash -n ops/update-games
+      - name: Build Linux image
+        run: |
+          docker build --platform linux/amd64 --build-arg REVISION="$GITHUB_SHA" -t "new-year-games:$GITHUB_SHA" .
+          docker save "new-year-games:$GITHUB_SHA" | gzip -1 > games.tar.gz
+          sha256sum games.tar.gz > games.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image
+          path: |
+            games.tar.gz
+            games.sha256
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: image
+      - name: Publish verified image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c games.sha256
+          tag="deploy-$GITHUB_SHA"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" games.tar.gz games.sha256 --target "$GITHUB_SHA" \
+              --title "Production ${GITHUB_SHA:0:8}" --notes "Verified Linux amd64 image for $GITHUB_SHA" --latest=false
+          fi
+      - name: Confirm production revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GAME_URL: ${{ vars.GAME_URL }}
+        run: |
+          for attempt in {1..60}; do
+            if curl -fsS --max-time 6 "$GAME_URL/healthz" | jq -e --arg sha "$GITHUB_SHA" '.ok and .revision == $sha'; then
+              echo "Deployed $GITHUB_SHA"
+              exit 0
+            fi
+            if [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+              echo "Superseded by another push"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Production did not confirm the requested revision"
+          exit 1
