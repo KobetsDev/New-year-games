@@ -17,9 +17,19 @@ export function Narrator({
   round: string;
 }) {
   const player = useRef<HTMLAudioElement>(null);
+  const hits = useRef<HTMLDivElement>(null);
   const [enabled, toggle] = useState(false);
   const [repeat, again] = useState(0);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const sounds = hits.current?.querySelectorAll("audio");
+    return () =>
+      sounds?.forEach((sound) => {
+        sound.pause();
+        sound.currentTime = 0;
+      });
+  }, [enabled, round]);
 
   useEffect(() => {
     setError("");
@@ -28,7 +38,18 @@ export function Narrator({
     let active = true;
     let stopSpeech: (() => void) | undefined;
     const audio = player.current;
-    const source = beat ? "/audio/questions/bam.mp3" : recording;
+    if (beat) {
+      const hit = hits.current?.querySelectorAll("audio")[beat - 1];
+      hit?.play().catch(() => {
+        if (active) speak();
+      });
+      // Each beat owns its player. Only leaving the round or muting stops the tails.
+      return () => {
+        active = false;
+        stopSpeech?.();
+      };
+    }
+    const source = recording;
     if (source && audio) {
       audio.src = source;
       audio.play().catch((err) => {
@@ -101,6 +122,11 @@ export function Narrator({
   return (
     <div className="narration">
       <audio ref={player} />
+      <div hidden ref={hits}>
+        {[1, 2, 3].map((n) => (
+          <audio key={n} preload="auto" src="/audio/questions/bam.mp3?v=2" />
+        ))}
+      </div>
       <button
         className="link"
         aria-pressed={enabled}

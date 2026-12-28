@@ -106,6 +106,8 @@ export function PriceCompare({
   const names = new Map(g.players.map((p) => [p.id, p.name]));
   const winner = g.results.find((r) => r.win);
   const gained = winner?.voters.includes(g.me!);
+  const steps = g.rentSteps ?? [];
+  const increase = steps.slice(0, beat).reduce((sum, step) => sum + step, 0);
   const indexing = !!g.rentBase && beat < 3;
   const revealed = g.phase === "REVEAL";
   return (
@@ -127,7 +129,7 @@ export function PriceCompare({
               <div className="product">
                 <img src={o.image} alt="" />
                 <b>
-                  {row?.win ? (
+                  {row?.win && !indexing ? (
                     <Crown size={20} />
                   ) : active ? (
                     <Check size={20} />
@@ -156,7 +158,7 @@ export function PriceCompare({
           return (
             <div
               key={o.id}
-              className={"priceCard " + (row?.win ? "winner" : "")}
+              className={"priceCard " + (row?.win && !indexing ? "winner" : "")}
             >
               {content}
               {row && g.prices && (
@@ -165,13 +167,18 @@ export function PriceCompare({
                     className={rent && beat ? "rent-bump" : ""}
                     key={rent ? beat : 0}
                   >
-                    {rub(rent ? rent + beat * 1000 : g.prices[o.id])}
+                    {rub(rent ? rent + increase : g.prices[o.id])}
                   </strong>
                   {rent && (
                     <span className="rent-note">
+                      {beat > 0 && (
+                        <span className="rent-add" key={beat}>
+                          +{rub(steps[beat - 1])}
+                        </span>
+                      )}
                       {indexing
                         ? beat
-                          ? "Бам!"
+                          ? "+" + rub(increase) + " за месяц"
                           : "Аренда за месяц"
                         : "Индексация арендной платы"}
                     </span>

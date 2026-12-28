@@ -136,7 +136,9 @@ function App() {
   useEffect(() => {
     setBeat(0);
     if (!indexed) return;
-    const timers = [1, 2, 3].map((n) => setTimeout(() => setBeat(n), n * 900));
+    const timers = [900, 1320, 1740].map((delay, i) =>
+      setTimeout(() => setBeat(i + 1), delay),
+    );
     return () => timers.forEach(clearTimeout);
   }, [indexed, g?.round]);
   if (!g) return <p role="status">Подключаемся к игре…</p>;

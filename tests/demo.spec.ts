@@ -30,6 +30,7 @@ test("Три игры, перерыв, поздний вход, повтор и 
   await player.getByText("Готово", { exact: true }).click();
   const screen = await page.context().newPage();
   await screen.addInitScript(() => {
+    const hits = new Set<HTMLAudioElement>();
     document.addEventListener(
       "playing",
       (event) => {
@@ -38,11 +39,16 @@ test("Три игры, перерыв, поздний вход, повтор и 
           audio instanceof HTMLAudioElement &&
           audio.src.includes("/audio/questions/")
         ) {
-          document.body.dataset.clip = audio.src.split("/").pop();
-          if (document.body.dataset.clip === "bam.mp3")
+          document.body.dataset.clip = new URL(audio.src).pathname
+            .split("/")
+            .pop();
+          if (document.body.dataset.clip === "bam.mp3") {
+            hits.add(audio);
+            document.body.dataset.hitPlayers = String(hits.size);
             document.body.dataset.bams = String(
               Number(document.body.dataset.bams || 0) + 1,
             );
+          }
           document.body.dataset.plays = String(
             Number(document.body.dataset.plays || 0) + 1,
           );
@@ -114,7 +120,10 @@ test("Три игры, перерыв, поздний вход, повтор и 
     }
     await page.getByText("Раскрыть результаты").click();
     await expect(screen.locator("body")).not.toHaveAttribute("data-speech");
-    await expect(screen.locator("audio")).toHaveJSProperty("paused", true);
+    await expect(screen.locator(".narration > audio")).toHaveJSProperty(
+      "paused",
+      true,
+    );
     await expect(player.locator(".result").first()).toBeVisible();
     if (anonymous)
       await expect(
@@ -250,11 +259,17 @@ test("Три игры, перерыв, поздний вход, повтор и 
     await expect(screen.locator(".priceStats strong")).toHaveCount(2);
     if (i === 1) {
       const rent = screen.locator(".priceStats strong").first();
-      for (const amount of [45, 46, 47, 48])
+      for (const amount of ["45", "55", "155", "1 155"])
         await expect(rent).toHaveText(amount + " 000 ₽");
-      await expect(screen.getByText("Индексация арендной платы")).toBeVisible();
-      await expect(screen.locator(".delta strong")).toHaveText("8 000 ₽");
+      await expect(
+        screen.getByText("Индексация арендной платы", { exact: false }),
+      ).toBeVisible();
+      await expect(screen.locator(".delta strong")).toHaveText("1 099 000 ₽");
       await expect(screen.locator("body")).toHaveAttribute("data-bams", "3");
+      await expect(screen.locator("body")).toHaveAttribute(
+        "data-hit-players",
+        "3",
+      );
     }
     await expect(late.locator(".priceCard.winner")).toHaveCount(1);
     if (i === 4) {
@@ -276,7 +291,7 @@ test("Три игры, перерыв, поздний вход, повтор и 
         .click();
   }
   await page.getByText("Завершить игру").click();
-  await expect(late.locator(".own b")).toHaveText(String(fictionCount + 7));
+  await expect(late.locator(".own b")).toHaveText(String(fictionCount + 6));
   await page.getByText("Перерыв", { exact: true }).click();
   await screen.screenshot({
     path: "test-results/standings.png",

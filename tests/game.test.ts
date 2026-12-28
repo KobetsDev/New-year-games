@@ -129,7 +129,7 @@ test("SQLite переживает перезапуски во всех игра�
       game: "price-compare",
       round: pause2.round,
     });
-    await act("vote", { round: third.round, id: "b" });
+    await act("vote", { round: third.round, id: "a" });
     await stop();
     const saved = await boot();
     expect(saved).toMatchObject({
@@ -141,7 +141,7 @@ test("SQLite переживает перезапуски во всех игра�
     });
     expect(saved).not.toHaveProperty("prices");
     const result = await act("reveal", { round: third.round });
-    expect(result.difference).toBe(8000);
+    expect(result.difference).toBe(1099000);
     expect(result.board[0].total).toBe(answer.board[0].total + 1);
     dbFile = execFileSync(process.execPath, ["server/backup.ts", dir], {
       env: { ...process.env, DB_FILE: dbFile },
@@ -288,7 +288,7 @@ test("цены остаются на сервере, голос один, ари
       expect(v.results).toHaveLength(0);
       expect(v.options.map((p) => p.name)).toEqual([a.title, b.title]);
       expect(JSON.stringify(v)).not.toMatch(
-        /"(rentBase|price|prices|difference|correctAnswer|source|pairs|personal|cards|input)":/,
+        /"(rentBase|rentSteps|price|prices|difference|correctAnswer|source|pairs|personal|cards|input)":/,
       );
     }
     command("reveal");
@@ -296,8 +296,8 @@ test("цены остаются на сервере, голос один, ари
     if (i === 0)
       expect(state).toMatchObject({
         rentBase: 45000,
-        prices: { a: 48000, b: 56000 },
-        difference: 8000,
+        prices: { a: 1155000, b: 56000 },
+        difference: 1099000,
       });
     if (i === 7)
       expect(state).toMatchObject({

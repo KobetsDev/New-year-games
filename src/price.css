@@ -233,14 +233,60 @@
   font-size: 0.8em;
   margin: 0.25em auto;
 }
+
+.rent-note {
+  position: relative;
+}
+.rent-add {
+  display: none;
+}
+.rent-bump {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .rent-add {
+    display: block;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    padding: 0.18em 0.55em;
+    border-radius: 2em;
+    background: var(--gold);
+    color: #10382d;
+    font-weight: 800;
+    font-size: 1.15em;
+    pointer-events: none;
+    animation: rent-rise 0.65s ease-out both;
+  }
   .rent-bump {
-    animation: rent-bump 0.38s ease-out;
+    animation: rent-bump 0.41s ease-out;
+  }
+  @keyframes rent-rise {
+    from {
+      transform: translate(-50%, -2.7em);
+    }
+    65% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(-50%, -5em);
+      opacity: 0;
+    }
   }
   @keyframes rent-bump {
-    30% {
-      transform: scale(1.12) rotate(-2deg);
-      color: #fff;
+    18% {
+      transform: scale(1.3);
+      color: white;
+      text-shadow: 0 0 0.45em #ffc44d;
+    }
+    58% {
+      transform: scale(0.96);
+    }
+    80% {
+      transform: scale(1.06);
     }
   }
 }
