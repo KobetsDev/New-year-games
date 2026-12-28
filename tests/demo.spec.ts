@@ -255,12 +255,43 @@ test("Три игры, перерыв, поздний вход, повтор и 
         timeout: 10000,
       });
     }
+    // The 420 ms price steps can fall between Playwright's polling intervals.
+    const history =
+      i === 1
+        ? await screen.evaluateHandle(() => {
+            const prices: string[] = [];
+            const observer = new MutationObserver(() => {
+              const price = document
+                .querySelector(".priceStats strong")
+                ?.textContent?.replace(/\s+/g, " ")
+                .trim();
+              if (price && price !== prices.at(-1)) prices.push(price);
+            });
+            observer.observe(document.body, {
+              childList: true,
+              subtree: true,
+              characterData: true,
+            });
+            return { prices, observer };
+          })
+        : null;
     await page.getByText("Раскрыть результаты").click();
     await expect(screen.locator(".priceStats strong")).toHaveCount(2);
-    if (i === 1) {
-      const rent = screen.locator(".priceStats strong").first();
-      for (const amount of ["45", "55", "155", "1 155"])
-        await expect(rent).toHaveText(amount + " 000 ₽");
+    if (history) {
+      await expect(screen.locator(".priceStats strong").first()).toHaveText(
+        "1 155 000 ₽",
+      );
+      const amounts = await history.evaluate(({ prices, observer }) => {
+        observer.disconnect();
+        return prices;
+      });
+      await history.dispose();
+      expect(amounts).toEqual([
+        "45 000 ₽",
+        "55 000 ₽",
+        "155 000 ₽",
+        "1 155 000 ₽",
+      ]);
       await expect(
         screen.getByText("Индексация арендной платы", { exact: false }),
       ).toBeVisible();
