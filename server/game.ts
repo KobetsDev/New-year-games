@@ -9,6 +9,17 @@ import {
   type Pair,
   type Personal,
 } from "./price-compare.ts";
+import recordings from "./recordings.json" with { type: "json" };
+
+const clips = new Map(Object.entries(recordings));
+function recordingFor(questions: string[], index: number) {
+  const text = questions[index];
+  const takes = clips.get(text);
+  if (!takes) return;
+  const previous = questions.slice(0, index).filter((q) => q === text).length;
+  return "/audio/questions/" + takes[previous % takes.length];
+}
+
 const modules = { majority, bans, "price-compare": compare };
 type Key = keyof typeof modules;
 type RecordOfGame = {
@@ -399,6 +410,7 @@ export function view(
     title: modules[g.game].title,
     options: active ? options(g) : [],
     total: questions.length,
+    recording: active ? recordingFor(questions, g.index) : undefined,
     question: active ? questions[g.index] : undefined,
     count: active ? Object.keys(votes).length : 0,
     voted: active && !!(me && votes[me]),

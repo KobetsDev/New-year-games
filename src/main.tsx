@@ -429,6 +429,7 @@ function App() {
           {!ended && (tv || host) && (
             <Narrator
               beat={indexed ? beat : 0}
+              recording={vote ? g.recording : undefined}
               question={vote ? g.question : undefined}
               round={round}
             />
